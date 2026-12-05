@@ -178,7 +178,12 @@ Aspectize.Extend('SunEditor', {
 
             for (var n = 0; n < buttonList.length; n++) {
                 var items = buttonList[n];
-                for (var i = 0; i < items.length; i++) addPlugin(items[i]);
+                for (var i = 0; i < items.length; i++) {
+
+                    var name = items[i];
+                    if (name === 'Image') addPlugin('image');
+                    addPlugin(name);
+                }
             }
 
             for (var key in extraOptions) addPlugin(key);

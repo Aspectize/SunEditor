@@ -191,10 +191,12 @@ Aspectize.Extend('SunEditor', {
             return plugins;
         }
 
+        var lastEmittedValue = null;
         function onChange(contents) {
 
             if (elem.aasSunEditor.isEmpty()) contents = '';
 
+            lastEmittedValue = contents;
             readOnlyViewer.innerHTML = contents;
             Aspectize.UiExtensions.ChangeProperty(elem, 'Value', contents);
         }
@@ -399,6 +401,8 @@ Aspectize.Extend('SunEditor', {
         }
 
         function setHtmlContent(html) {
+
+            if (html === lastEmittedValue) return;
 
             var editor = getSunEditor(elem);
 
